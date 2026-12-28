@@ -7,6 +7,7 @@ import { clamp, mix, tramo, suave, salida, entrada, bulto } from './util.js'
 import { porId, lineaDe, pesos, CADENA } from '../catalogo.js'
 import { HUECO_O, CAJA } from '../logo.js'
 import { tono, golpe } from '../sonido.js'
+import { RITMO } from '../portada.js'
 
 const S = { tunel: 0.9, cadena: 3, juego: 12, aterriza: 13.5, fin: 15 }
 const $ = (q) => document.querySelector(q)
@@ -78,7 +79,7 @@ export async function iniciarPelicula({ calma, irA, verLinea, portada }) {
     const radio = clamp(ancho * 0.045, 30, 62), piso = alto * 0.8334
     let x, y, rr = radio, giro, ver = true
     if (s < 0.06) { // sale rodando de la "e"
-      salidaRolo ||= Math.max(portada.inicio + 2.15, ahora)
+      salidaRolo ||= Math.max(portada.inicio + 2.15 / RITMO, ahora)
       const t = tramo(ahora - salidaRolo, 0, 0.85)
       x = mix(ancho / 2, ancho + radio * 2, entrada(t)); y = piso - radio; giro = -x / radio; ver = t > 0 && t < 1
     } else { // vuelve y entra por la "o"

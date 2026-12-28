@@ -3,13 +3,16 @@ import { gsap } from 'gsap'
 import { COLOR } from './catalogo.js'
 import { logoSVG, eSVG, CAJA, HUECO_O } from './logo.js'
 
+// la entrada completa dura 2.75 s entre RITMO
+export const RITMO = 2
+
 export function iniciarPortada({ calma }) {
   const logo = document.querySelector('#portada-logo'), e = document.querySelector('#portada-e')
   logo.innerHTML = logoSVG(COLOR.leche, COLOR.limon)
   e.innerHTML = eSVG(COLOR.limon)
   logo.style.transformOrigin = `${((HUECO_O[0] - CAJA[0]) / CAJA[2]) * 100}% ${((HUECO_O[1] - CAJA[1]) / CAJA[3]) * 100}%`
   const cuarto = document.querySelector('.portada__cuarto'), luz = document.querySelector('.portada__luz')
-  const texto = document.querySelectorAll('.portada__texto > *'), eLogo = logo.querySelector('.logo-e')
+  const texto = document.querySelectorAll('.portada__texto > :not(h1)'), eLogo = logo.querySelector('.logo-e')
   if (calma) return { terminar() {}, inicio: -10 }
 
   const destino = () => {
@@ -31,6 +34,7 @@ export function iniciarPortada({ calma }) {
     .set(eLogo, { opacity: 1 }, 2.65)
     .set(e, { autoAlpha: 0 }, 2.65)
     .fromTo(texto, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.08 }, 2.1)
+  t.timeScale(RITMO)
   const terminar = () => t.progress() < 1 && t.progress(1)
   if (scrollY > 40) terminar()
   addEventListener('scroll', () => scrollY > 40 && terminar(), { passive: true })

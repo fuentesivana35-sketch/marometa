@@ -33,3 +33,9 @@ Juguetería ficticia. Vite, Three.js, GSAP, Lenis y Rapier. Una sola página.
 - Colores de línea según el book (p. 26); Brilla usa cuarto índigo. Invitados (solo en el catálogo), naranja.
 - El logo está trazado de la página 9 del book (el PDF no trae vectores). Cambiar si aparece el SVG original.
 - Fotos recortadas del catálogo: ~900 px (~1800 px las seis portadas de línea).
+
+## Rendimiento (no romper)
+- El 3D y la fachada se arman con el primer gesto o a los 12 s (`src/main.js`). No cargarlos antes.
+- El CSS va dentro del HTML (`vite.config.js`); solo fuentes latinas.
+- El `h1` se pinta desde el primer cuadro: no ocultarlo en la entrada.
+- `.tienda` y `.pie` usan `content-visibility:auto`.

@@ -1,10 +1,10 @@
 /* Sistema único: color, tipo, espacio, botones, tarjetas y movimiento (book p. 15–19, 25, 33) */
-@import '@fontsource/bagel-fat-one/400.css';
-@import '@fontsource/onest/400.css';
-@import '@fontsource/onest/500.css';
-@import '@fontsource/onest/600.css';
-@import '@fontsource/onest/700.css';
-@import '@fontsource/gochi-hand/400.css';
+@import '@fontsource/bagel-fat-one/latin-400.css';
+@import '@fontsource/onest/latin-400.css';
+@import '@fontsource/onest/latin-500.css';
+@import '@fontsource/onest/latin-600.css';
+@import '@fontsource/onest/latin-700.css';
+@import '@fontsource/gochi-hand/latin-400.css';
 
 :root {
   --naranja: #FF5A1F; --rosa: #F9A8C0; --turquesa: #17B3B1; --limon: #FFCB2E;
@@ -89,7 +89,7 @@ button, select { font: inherit; color: inherit; }
 .portada__texto { position: absolute; left: var(--margen); right: var(--margen); top: 14svh; max-width: 760px; }
 .portada__texto h1 { color: var(--leche); font-size: clamp(2.6rem, 6.4vw, 5.6rem); margin-bottom: var(--e3); }
 .portada__texto .nota { margin: var(--e2) 0 0; }
-.portada__texto > * { opacity: 0; }
+.portada__texto > :not(h1) { opacity: 0; }
 .portada__cuarto { position: absolute; inset: 0; background: var(--indigo); clip-path: circle(150% at 50% 58%); }
 .portada__luz { position: absolute; left: 50%; top: 0; width: min(70vw, 520px); height: 74%; translate: -50% 0; background: linear-gradient(rgba(255,247,236,.02), rgba(255,247,236,.2)); clip-path: polygon(40% 0, 60% 0, 100% 100%, 0 100%); opacity: 0; }
 .portada__e { position: absolute; left: 50%; top: 58%; width: clamp(96px, 13vw, 180px); translate: -50% -50%; }
@@ -123,6 +123,8 @@ button, select { font: inherit; color: inherit; }
 
 .carga { position: absolute; z-index: 5; right: var(--margen); bottom: 3svh; width: 120px; height: 36px; pointer-events: none; }
 .carga__bola { position: absolute; bottom: 0; box-shadow: 0 0 0 2px var(--leche); width: 32px; height: 32px; border-radius: 50%; background: radial-gradient(circle at 34% 40%, var(--indigo) 0 3px, transparent 4px), radial-gradient(circle at 66% 40%, var(--indigo) 0 3px, transparent 4px), linear-gradient(var(--naranja) 68%, var(--rosa) 68%); animation: rodar 900ms var(--c-objeto) infinite alternate; }
+.carga:not(.carga--activa) { visibility: hidden; }
+.carga:not(.carga--activa) .carga__bola { animation: none; }
 @keyframes rodar { from { left: 0; rotate: 0deg; } to { left: 88px; rotate: 360deg; } }
 
 /* Imagen fija: movimiento reducido o sin 3D */
@@ -272,3 +274,8 @@ button, select { font: inherit; color: inherit; }
 .visita h2 { font-size: clamp(2.4rem, 5.5vw, 4.5rem); }
 .escaparate { width: min(100%, max(640px, (100svh - 90px) * 1.695)); max-width: 1500px; aspect-ratio: 1000 / 590; }
 @media (max-width: 760px) { .escaparate { width: calc(100% + 8vw); margin-inline: -4vw; aspect-ratio: 760 / 590; border-radius: 0; } }
+
+/* lo que está 16 pantallas abajo no se maqueta hasta acercarse */
+.tienda, .pie { content-visibility: auto; }
+.tienda { contain-intrinsic-size: auto 3200px; }
+.pie { contain-intrinsic-size: auto 420px; }
