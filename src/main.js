@@ -24,8 +24,6 @@ $('#pie').innerHTML = `<div class="pie__logo">${logoSVG()}</div>
   <nav aria-label="Pie"><a href="#mundo">La película</a><a href="#tienda-linea">Ir a la tienda</a><a href="#visitanos">Tienda</a></nav>
   <address>${DIRECCION.join('<br>')}</address>
   <p class="pie__aviso">${AVISO_PIE}</p>`
-iniciarTienda()
-
 const altavoz = (on) => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/>${on ? '<path d="M17 9a4 4 0 0 1 0 6M20 6a8 8 0 0 1 0 12"/>' : '<path d="m17 9 5 6m0-6-5 6"/>'}</svg>`
 const son = $('#sonido')
 son.innerHTML = altavoz(false); son.setAttribute('aria-label', 'Encender sonido')
@@ -64,6 +62,12 @@ addEventListener('scroll', solida, { passive: true }); requestAnimationFrame(sol
 if (calma) raiz.classList.add('fija')
 const portada = iniciarPortada({ calma })
 
+// la tienda se dibuja justo después del primer cuadro, para no frenar la portada
+let tiendaPuesta = false
+const ponerTienda = () => { if (!tiendaPuesta) { tiendaPuesta = true; iniciarTienda() } }
+if (location.hash) ponerTienda()
+else requestAnimationFrame(() => setTimeout(ponerTienda, 0))
+
 // La tienda física y el 3D pesan: se arman con el primer gesto de la persona (o a los 12 s),
 // para que la portada se pinte y responda sin esperarlos.
 const GESTOS = ['pointerdown', 'pointermove', 'touchstart', 'wheel', 'keydown', 'scroll', 'click']
@@ -93,6 +97,7 @@ async function pelicula() {
 const finEntrada = () => new Promise((s) => setTimeout(s, scrollY > 40 ? 0 : Math.max(0, portada.inicio * 1000 + 1500 - performance.now())))
 
 primerGesto.then(finEntrada).then(() => {
+  ponerTienda()
   try { iniciarVisita() } catch (e) { console.error(e) }
   $('#carga').classList.add('carga--activa')
   return pelicula()
