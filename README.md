@@ -35,7 +35,7 @@ Juguetería ficticia. Vite, Three.js, GSAP, Lenis y Rapier. Una sola página.
 - Fotos recortadas del catálogo: ~900 px (~1800 px las seis portadas de línea).
 
 ## Rendimiento (no romper)
-- El 3D y la fachada se arman con el primer gesto o a los 12 s (`src/main.js`). No cargarlos antes.
+- La tienda, la fachada, el 3D y Lenis se arman con el primer gesto o a los 12 s (`src/main.js`). No cargarlos antes.
 - El CSS va dentro del HTML (`vite.config.js`); solo fuentes latinas.
 - El `h1` se pinta desde el primer cuadro: no ocultarlo en la entrada.
 - `.tienda` y `.pie` usan `content-visibility:auto`.

@@ -34,7 +34,8 @@ son.addEventListener('click', () => {
 
 // Desplazamiento suave
 let lenis = null
-if (!calma) {
+const suavizar = () => {
+  if (calma || lenis) return
   lenis = new Lenis({ lerp: 0.12, anchors: false, prevent: (n) => n.closest?.('dialog') })
   lenis.on('scroll', ScrollTrigger.update)
   gsap.ticker.add((t) => lenis.raf(t * 1000))
@@ -62,18 +63,16 @@ addEventListener('scroll', solida, { passive: true }); requestAnimationFrame(sol
 if (calma) raiz.classList.add('fija')
 const portada = iniciarPortada({ calma })
 
-// la tienda se dibuja justo después del primer cuadro, para no frenar la portada
 let tiendaPuesta = false
 const ponerTienda = () => { if (!tiendaPuesta) { tiendaPuesta = true; iniciarTienda() } }
 if (location.hash) ponerTienda()
-else requestAnimationFrame(() => setTimeout(ponerTienda, 0))
 
-// La tienda física y el 3D pesan: se arman con el primer gesto de la persona (o a los 12 s),
+// Las tiendas, el 3D y el desplazamiento suave se arman con el primer gesto de la persona (o a los 12 s),
 // para que la portada se pinte y responda sin esperarlos.
 const GESTOS = ['pointerdown', 'pointermove', 'touchstart', 'wheel', 'keydown', 'scroll', 'click']
 const primerGesto = new Promise((seguir) => {
   let reloj = 0
-  const ya = () => { clearTimeout(reloj); GESTOS.forEach((g) => removeEventListener(g, ya, true)); seguir() }
+  const ya = () => { clearTimeout(reloj); GESTOS.forEach((g) => removeEventListener(g, ya, true)); ponerTienda(); suavizar(); seguir() }
   GESTOS.forEach((g) => addEventListener(g, ya, { capture: true, passive: true }))
   addEventListener('load', () => (reloj = setTimeout(ya, 12000)), { once: true })
   if (scrollY > 40 || location.hash) ya()
@@ -97,7 +96,6 @@ async function pelicula() {
 const finEntrada = () => new Promise((s) => setTimeout(s, scrollY > 40 ? 0 : Math.max(0, portada.inicio * 1000 + 1500 - performance.now())))
 
 primerGesto.then(finEntrada).then(() => {
-  ponerTienda()
   try { iniciarVisita() } catch (e) { console.error(e) }
   $('#carga').classList.add('carga--activa')
   return pelicula()
